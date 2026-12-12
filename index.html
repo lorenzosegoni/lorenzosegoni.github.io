@@ -2,58 +2,587 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Lorenzo Segoni</title>
+  <title>Lorenzo Segoni — Ingénierie Mathématique & Biostatistique</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Page personnelle de Lorenzo Segoni, étudiant en Master 2 Ingénierie Mathématique et Biostatistique à l'Université Paris Cité.">
+
+  <!-- Favicon minimaliste SVG avec initiales -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23181818'/><text x='50' y='67' font-family='Georgia, serif' font-style='italic' font-size='50' fill='%23FAF9F6' text-anchor='middle'>LS</text></svg>">
+
+  <!-- Polices Google Fonts : Cormorant Garamond (éditorial/artistique) & Plus Jakarta Sans (épuré/lisible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      background-color: #ffffff;
-      color: #222;
+    /* =====================================================================
+       1. VARIABLES DE COULEURS & THÈMES (Papier Albâtre / Encre Nocturne)
+       ===================================================================== */
+    :root {
+      --bg-color: #FAF9F6;           /* Blanc albâtre chaleureux */
+      --text-primary: #181818;       /* Encre charbon profonde */
+      --text-secondary: #5A5854;     /* Gris ardoise doux */
+      --text-muted: #8E8B84;         /* Gris pierre subtil */
+      --accent-color: #9E4735;       /* Terre de Sienne brûlée (sobre et artistique) */
+      --border-color: rgba(24, 24, 24, 0.1);
+      --stroke-color: rgba(24, 24, 24, 0.22);
+      --stroke-accent: rgba(158, 71, 53, 0.45);
+      --grain-opacity: 0.032;
     }
+
+    html.dark {
+      --bg-color: #111214;           /* Noir encre mat */
+      --text-primary: #ECEAE4;       /* Papier ivoire doux */
+      --text-secondary: #A3A098;     /* Gris chaud */
+      --text-muted: #6E6B64;         /* Gris discret */
+      --accent-color: #D07A66;       /* Terre cuite lumineuse */
+      --border-color: rgba(236, 234, 228, 0.1);
+      --stroke-color: rgba(236, 234, 228, 0.18);
+      --stroke-accent: rgba(208, 122, 102, 0.45);
+      --grain-opacity: 0.04;
+    }
+
+    /* =====================================================================
+       2. RÉINITIALISATION & TEXTURE PAPIER SUBTILE
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* Grain de papier d'art ultra-léger en arrière-plan */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background-color: var(--accent-color);
+      color: #FAF9F6;
+    }
+
+    /* =====================================================================
+       3. STRUCTURE GLOBALE & MENU EN HAUT
+       ===================================================================== */
+    .page-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
     header {
-      background-color: white;
-      border-bottom: 1px solid #ddd;
-      padding: 15px 30px;
+      padding: 36px 0 24px;
       display: flex;
       align-items: center;
-      gap: 40px;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      gap: 20px;
     }
-    header a {
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      position: relative;
       text-decoration: none;
-      color: #333;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      padding: 4px 0;
+      transition: color 0.3s ease;
+    }
+
+    /* Soulignement fin et fluide au survol */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-color);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Bouton discret pour basculer entre papier clair et encre sombre */
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .theme-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      transition: transform 0.3s ease;
+    }
+
+    /* =====================================================================
+       4. SECTION PRINCIPALE (HERO ÉDITORIAL + ART MATHÉMATIQUE)
+       ===================================================================== */
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+      padding: 64px 0;
+    }
+
+    .editorial-block {
+      max-width: 540px;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-color);
+      margin: 0 0 18px 0;
       font-weight: 500;
     }
-    header a:hover { color: #0077cc; }
-    main {
-      max-width: 800px;
-      margin: 60px auto;
-      padding: 20px;
-      text-align: justify;
-      min-height: 400px;
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.8rem, 5.5vw, 4.35rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px 0;
+      color: var(--text-primary);
     }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .affiliation {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin: 0 0 28px 0;
+      padding-left: 16px;
+      border-left: 1.5px solid var(--accent-color);
+    }
+
+    .affiliation span {
+      display: block;
+      font-style: italic;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+    }
+
+    .welcome-text {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0 0 36px 0;
+      font-weight: 300;
+      max-width: 470px;
+    }
+
+    /* Liens discrets en bas de la présentation */
+    .contact-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      font-size: 13.5px;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--border-color);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    /* =====================================================================
+       5. CANVAS D'ART MATHÉMATIQUE GÉNÉRATIF (COURBE HARMONIQUE / STOCHASTIQUE)
+       ===================================================================== */
+    .art-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 400px;
+      justify-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    canvas#math-art {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .art-caption {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .art-reset {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--accent-color);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+
+    .art-reset:hover {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       6. PIED DE PAGE
+       ===================================================================== */
     footer {
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
       text-align: center;
-      color: #777;
-      padding: 30px;
-      border-top: 1px solid #eee;
-      font-size: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       7. ADAPTATION MOBILE & TABLETTE
+       ===================================================================== */
+    @media (max-width: 820px) {
+      .page-wrapper {
+        padding: 0 22px;
+      }
+
+      header {
+        padding: 24px 0 18px;
+      }
+
+      .nav-links {
+        gap: 22px;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 44px 0;
+      }
+
+      .art-container {
+        justify-self: center;
+        max-width: 320px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <!-- <a href="CV.html">CV</a> -->
-    <a href="cours.html">Notes de Cours</a>
-    <a href="projects.html">Projet</a>
-    <a href="teaching.html">Teaching</a>
-  </header>
-  <main>
-    Bienvenue sur ma page personnelle !
-  </main>
-  <footer>
-    © 2025 Lorenzo Segoni — Site personnel
-  </footer>
+
+  <div class="page-wrapper">
+    <!-- Menu de navigation supérieur épuré -->
+    <header>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="cours.html">Notes de Cours</a>
+        <a href="projects.html">Projet</a>
+        <a href="teaching.html">Teaching</a>
+        <!-- Décommente la ligne ci-dessous dès que ton fichier CV.html ou CV.pdf est prêt -->
+        <!-- <a href="CV.html">CV</a> -->
+      </nav>
+
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer l'ambiance lumineuse">
+        <span class="theme-dot"></span>
+        <span id="theme-label">Mode nuit</span>
+      </button>
+    </header>
+
+    <!-- Contenu principal : Présentation éditoriale + Esquisse mathématique -->
+    <main>
+      <section class="editorial-block">
+        <p class="eyebrow">Portfolio Académique</p>
+        <h1>Lorenzo <em>Segoni</em></h1>
+
+        <p class="affiliation">
+          Étudiant en Master 2 — Ingénierie Mathématique et Biostatistique
+          <span>Université Paris Cité</span>
+        </p>
+
+        <p class="welcome-text">
+          Bienvenue sur ma page personnelle. Cet espace rassemble mes notes de cours, mes projets en mathématiques appliquées et biostatistique, ainsi que mes activités d’enseignement.
+        </p>
+
+        <!-- Lien direct vers LinkedIn (remplace l'URL par ton profil exact) -->
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </section>
+
+      <!-- Esquisse mathématique interactive (Courbes harmoniques & perturbations) -->
+      <aside class="art-container" aria-label="Illustration mathématique interactive">
+        <canvas id="math-art"></canvas>
+        <div class="art-caption">
+          <span>Trajectoire harmonique</span>
+          <button id="redraw-art" class="art-reset" type="button">Régénérer</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Pied de page épuré -->
+    <footer>
+      <span>© 2026 Lorenzo Segoni</span>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GESTION DU THÈME CLAIR (PAPIER) / SOMBRE (ENCRE)
+    // =========================================================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+    const htmlElement = document.documentElement;
+
+    function setTheme(isDark) {
+      htmlElement.classList.toggle('dark', isDark);
+      themeLabel.textContent = isDark ? 'Mode jour' : 'Mode nuit';
+      localStorage.setItem('ls-theme', isDark ? 'dark' : 'light');
+    }
+
+    // Restauration de la préférence enregistrée
+    const savedTheme = localStorage.getItem('ls-theme');
+    if (savedTheme === 'dark') {
+      setTheme(true);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      setTheme(!htmlElement.classList.contains('dark'));
+    });
+
+    // =========================================================================
+    // 2. ART MATHÉMATIQUE GÉNÉRATIF MINIMALISTE (HARMONOGRAPHE / LISSAJOUS)
+    //    Dessine des courbes continues d'une grande finesse réagissant au curseur
+    // =========================================================================
+    const canvas = document.getElementById('math-art');
+    const ctx = canvas.getContext('2d');
+    const redrawBtn = document.getElementById('redraw-art');
+
+    let width = 0;
+    let height = 0;
+    let dpr = window.devicePixelRatio || 1;
+    let time = 0;
+    let mouseOffset = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+    // Paramètres aléatoires doux pour chaque génération
+    let params = {
+      f1: 3,
+      f2: 2,
+      f3: 5,
+      phase: 0.7,
+      damping: 0.0022
+    };
+
+    function randomizeParams() {
+      const ratios = [
+        [3, 2, 5],
+        [4, 3, 7],
+        [5, 4, 3],
+        [3, 4, 6],
+        [2, 3, 5]
+      ];
+      const pick = ratios[Math.floor(Math.random() * ratios.length)];
+      params = {
+        f1: pick[0],
+        f2: pick[1],
+        f3: pick[2],
+        phase: Math.random() * Math.PI,
+        damping: 0.0018 + Math.random() * 0.001
+      };
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = window.devicePixelRatio || 1;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // Interaction douce à la souris ou au toucher
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      mouseOffset.targetX = nx * 0.35;
+      mouseOffset.targetY = ny * 0.35;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      mouseOffset.targetX = 0;
+      mouseOffset.targetY = 0;
+    });
+
+    redrawBtn.addEventListener('click', () => {
+      randomizeParams();
+    });
+
+    function drawArt() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Interpolation fluide du mouvement de souris
+      mouseOffset.x += (mouseOffset.targetX - mouseOffset.x) * 0.05;
+      mouseOffset.y += (mouseOffset.targetY - mouseOffset.y) * 0.05;
+
+      const styles = getComputedStyle(htmlElement);
+      const strokeMain = styles.getPropertyValue('--stroke-color').trim();
+      const strokeAccent = styles.getPropertyValue('--stroke-accent').trim();
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(width, height) * 0.42;
+
+      // Cercle repère très fin (clin d'œil à l'épure géométrique)
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = strokeMain;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+
+      // Tracé de la courbe harmonique amortie
+      ctx.beginPath();
+      const steps = 950;
+      for (let i = 0; i <= steps; i++) {
+        const t = i * 0.028;
+        const decay = Math.exp(-params.damping * i);
+
+        const x = cx + radius * decay * (
+          0.68 * Math.sin(params.f1 * t + time + params.phase + mouseOffset.x) +
+          0.32 * Math.cos(params.f3 * t - time * 0.6)
+        );
+
+        const y = cy + radius * decay * (
+          0.68 * Math.sin(params.f2 * t + time * 0.8 + mouseOffset.y) +
+          0.32 * Math.sin(params.f3 * t + params.phase)
+        );
+
+        if (i === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+
+      ctx.strokeStyle = strokeAccent;
+      ctx.lineWidth = 1.05;
+      ctx.stroke();
+
+      // Progression très lente et contemplative
+      time += 0.0045;
+      requestAnimationFrame(drawArt);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      drawArt();
+    });
+  </script>
 </body>
 </html>
-
