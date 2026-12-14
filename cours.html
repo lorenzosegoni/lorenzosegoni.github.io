@@ -1,216 +1,670 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cours – Lorenzo Segoni</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes de Cours — Lorenzo Segoni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-card: rgba(255, 255, 255, 0.55);
+      --text: #1B1B19;
+      --muted: #5F5E58;
+      --subtle: #8C8A82;
+      --accent: #9E4735;
+      --border: rgba(27, 27, 25, 0.12);
+      --border-strong: rgba(27, 27, 25, 0.25);
+      --badge-pdf-bg: rgba(158, 71, 53, 0.08);
+      --badge-pdf-border: rgba(158, 71, 53, 0.35);
+      --badge-pdf-text: #8C3B2B;
+      --badge-html-bg: rgba(45, 79, 94, 0.08);
+      --badge-html-border: rgba(45, 79, 94, 0.35);
+      --badge-html-text: #274857;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    body.dark {
+      --bg: #131312;
+      --bg-card: rgba(255, 255, 255, 0.025);
+      --text: #EDEBE4;
+      --muted: #A19F97;
+      --subtle: #75736C;
+      --accent: #D47A66;
+      --border: rgba(237, 235, 228, 0.12);
+      --border-strong: rgba(237, 235, 228, 0.28);
+      --badge-pdf-bg: rgba(212, 122, 102, 0.12);
+      --badge-pdf-border: rgba(212, 122, 102, 0.35);
+      --badge-pdf-text: #E69A8A;
+      --badge-html-bg: rgba(122, 168, 189, 0.12);
+      --badge-html-border: rgba(122, 168, 189, 0.35);
+      --badge-html-text: #9BC2D4;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
-    
+
+    html, body {
+      min-height: 100%;
+    }
+
     body {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      line-height: 1.6;
-      color: #333;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
-    
-    h1 {
-      font-size: 2.5em;
-      margin-bottom: 20px;
-      color: #222;
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
-    
-    .intro {
-      margin-bottom: 30px;
-      color: #555;
-      font-size: 1.05em;
-    }
-    
-    .search-container {
-      margin: 30px 0;
-    }
-    
-    #search-input {
+
+    /* Navigation identique à index.html */
+    header {
       width: 100%;
-      padding: 12px 15px;
-      font-size: 1em;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      outline: none;
-      transition: border-color 0.3s;
-    }
-    
-    #search-input:focus {
-      border-color: #0077cc;
-    }
-    
-    .section {
-      margin-top: 40px;
-      padding-bottom: 30px;
-      border-bottom: 1px solid #ccc;
-    }
-    
-    .section:last-child {
-      border-bottom: none;
-    }
-    
-    .section-title {
-      font-size: 1.8em;
-      margin-bottom: 20px;
-      color: #222;
-      text-transform: capitalize;
-    }
-    
-    .matiere {
-      margin-bottom: 25px;
-    }
-    
-    .matiere-header {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.2rem 2rem 1.4rem;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
       flex-wrap: wrap;
-      gap: 10px;
     }
-    
-    .matiere-nom {
-      color: #0077cc;
-      text-decoration: underline;
-      font-size: 1.2em;
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
       font-weight: 500;
+      letter-spacing: 0.04em;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
     }
-    
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .theme-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    /* Contenu principal */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+      animation: fadeRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      max-width: 680px;
+      margin-bottom: 2.8rem;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .intro {
+      font-size: 0.96rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .intro a {
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .intro a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Barre de filtres et recherche */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cycle-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cycle-tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .cycle-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .cycle-tab.active {
+      background-color: var(--text);
+      border-color: var(--text);
+      color: var(--bg);
+    }
+
+    .cycle-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      opacity: 0.7;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--subtle);
+      pointer-events: none;
+    }
+
+    #search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      padding: 0.55rem 0.9rem 0.55rem 2.25rem;
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #search-input::placeholder {
+      color: var(--subtle);
+    }
+
+    #search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Sections par cycle (Prépa, Licence, Master...) */
+    .course-section {
+      margin-bottom: 3.5rem;
+    }
+
+    .course-section:last-child {
+      margin-bottom: 1rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.95rem;
+      letter-spacing: -0.01em;
+      text-transform: capitalize;
+    }
+
+    .section-sub {
+      margin-left: auto;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    /* Liste des matières */
+    .matieres-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .matiere-item {
+      padding: 1.4rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.8rem 2rem;
+      align-items: start;
+      transition: background-color 0.25s ease, padding-left 0.25s ease;
+    }
+
+    .matiere-item:hover {
+      background-color: var(--bg-card);
+      padding-left: 0.9rem;
+    }
+
+    .matiere-main {
+      max-width: 640px;
+    }
+
+    .matiere-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .matiere-nom {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.25;
+      transition: color 0.25s ease;
+    }
+
     .matiere-nom:hover {
-      color: #005fa3;
+      color: var(--accent);
     }
-    
+
     .matiere-semestre {
-      color: #999;
-      font-size: 0.95em;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--subtle);
+      letter-spacing: 0.03em;
     }
-    
+
     .matiere-resume {
-      color: #333;
-      margin-left: 0;
-      margin-bottom: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
     }
-    
+
+    /* Badges PDF / HTML */
     .fichiers-container {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      padding-top: 0.2rem;
     }
-    
+
     .fichier-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 6px;
+      gap: 0.45rem;
+      padding: 0.36rem 0.72rem;
+      border-radius: 4px;
       text-decoration: none;
-      font-size: 0.9em;
-      transition: all 0.2s ease;
-      border: 1px solid;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg-card);
+      transition: all 0.22s ease;
     }
-    
+
+    .fichier-badge:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
     .fichier-badge.pdf {
-      background-color: #fff5f5;
-      border-color: #e85d75;
-      color: #c7254e;
+      background-color: var(--badge-pdf-bg);
+      border-color: var(--badge-pdf-border);
+      color: var(--badge-pdf-text);
     }
-    
-    .fichier-badge.pdf:hover {
-      background-color: #ffe6e9;
-      transform: translateY(-1px);
-    }
-    
+
     .fichier-badge.html {
-      background-color: #f0f9ff;
-      border-color: #60a5fa;
-      color: #1e40af;
+      background-color: var(--badge-html-bg);
+      border-color: var(--badge-html-border);
+      color: var(--badge-html-text);
     }
-    
-    .fichier-badge.html:hover {
-      background-color: #dbeafe;
-      transform: translateY(-1px);
-    }
-    
+
     .fichier-type {
-      font-family: 'Courier New', monospace;
-      font-size: 0.75em;
-      font-weight: 600;
-      letter-spacing: 0.5px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.85;
+      letter-spacing: 0.04em;
     }
-    
-    .loading {
+
+    /* États chargement / vide / erreur */
+    .state-box {
       text-align: center;
-      color: #999;
-      padding: 40px;
+      padding: 4rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
     }
-    
-    .error {
-      color: #d00;
-      padding: 20px;
-      background: #fee;
-      border-radius: 5px;
+
+    .state-box.error {
+      color: var(--accent);
+      border-color: var(--badge-pdf-border);
     }
-    
+
+    .back-row {
+      margin-top: 3rem;
+    }
+
     .back-link {
-      margin-top: 50px;
-      display: inline-block;
-    }
-    
-    .back-link a {
-      color: #0077cc;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       text-decoration: none;
-      font-size: 1em;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
-    
-    .back-link a:hover {
-      text-decoration: underline;
+
+    .back-link:hover {
+      color: var(--accent);
+      transform: translateX(-3px);
     }
-    
-    .no-results {
-      text-align: center;
-      color: #999;
-      padding: 40px;
-      font-style: italic;
+
+    /* Pied de page minimal */
+    footer {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.8rem 2rem 2.4rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--subtle);
+    }
+
+    @media (max-width: 760px) {
+      .matiere-item {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .fichiers-container {
+        justify-content: flex-start;
+      }
+
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        padding: 1.5rem 1.25rem;
+        gap: 1rem;
+      }
+      nav {
+        gap: 1.25rem;
+      }
+      main {
+        padding: 2.5rem 1.25rem 3.5rem;
+      }
+      footer {
+        padding: 1.5rem 1.25rem;
+      }
     }
   </style>
 </head>
 <body>
-  <h1>Mes cours LaTeX</h1>
-  
-  <div class="intro">
-    Voici la liste de mes cours et notes LaTeX organisés par domaine. Tous les fichiers sont automatiquement synchronisés depuis mon dépôt
-    <a href="https://github.com/lorenzosegoni/cours-latex" target="_blank" style="color: #0077cc;">cours-latex</a>.
-  </div>
-  
-  <div class="search-container">
-    <input 
-      type="text" 
-      id="search-input" 
-      placeholder="Rechercher une matière, section ou mot-clé..."
-    >
-  </div>
-  
-  <div id="content" class="loading">Chargement des cours...</div>
-  
-  <div class="back-link">
-    <a href="/">← Retour à l'accueil</a>
-  </div>
+
+  <header>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <!-- <a href="CV.html">CV</a> -->
+      <a href="cours.html" class="active">Notes de Cours</a>
+      <a href="projects.html">Projet</a>
+      <a href="teaching.html">Teaching</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" aria-label="Changer l'ambiance visuelle">
+      <span class="theme-dot"></span>
+      <span id="themeLabel">Mode nuit</span>
+    </button>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="eyebrow">Archives académiques · LaTeX</div>
+      <h1>Notes de <em>Cours</em></h1>
+      <p class="intro">
+        Recueil de cours, polycopiés et fiches rédigés en LaTeX au fil de mon parcours — de la classe préparatoire au Master. Synchronisé directement depuis mon dépôt
+        <a href="https://github.com/lorenzosegoni/cours-latex" target="_blank" rel="noopener">cours-latex ↗</a>.
+      </p>
+    </div>
+
+    <div class="controls-bar">
+      <div class="cycle-tabs" id="cycleTabs" role="tablist" aria-label="Filtrer par cycle d'études">
+        <button class="cycle-tab active" data-cycle="all">Tout le parcours</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Rechercher une matière, un thème..."
+          aria-label="Rechercher une matière"
+        />
+      </div>
+    </div>
+
+    <div id="content" class="state-box">Chargement des notes depuis GitHub...</div>
+
+    <div class="back-row">
+      <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 Lorenzo Segoni</span>
+  </footer>
 
   <script>
+    // 1. Gestion du mode Jour / Nuit synchronisé avec index.html
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark');
+      themeLabel.textContent = 'Mode jour';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeLabel.textContent = isDark ? 'Mode jour' : 'Mode nuit';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // 2. Synchronisation GitHub & Organisation Prépa -> Licence -> Master
     const REPO = "lorenzosegoni/cours-latex";
-    let allData = [];
+    let allCoursesBySection = {};
+    let activeCycle = "all";
+
+    // Ordre logique du parcours académique
+    const CYCLE_ORDER = [
+      { key: "prepa", label: "Prépa", aliases: ["prepa", "prépa", "cpge", "mpsi", "mp", "pcsi", "psi"] },
+      { key: "licence", label: "Licence", aliases: ["licence", "l1", "l2", "l3"] },
+      { key: "master", label: "Master", aliases: ["master", "m1", "m2"] }
+    ];
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function getCycleRank(sectionName) {
+      const norm = normalizeText(sectionName);
+      for (let i = 0; i < CYCLE_ORDER.length; i++) {
+        if (CYCLE_ORDER[i].aliases.some(alias => norm === alias || norm.startsWith(alias))) {
+          return i;
+        }
+      }
+      return 99;
+    }
+
+    function formatSectionLabel(sectionName) {
+      const norm = normalizeText(sectionName);
+      const found = CYCLE_ORDER.find(c => c.aliases.some(a => norm === a || norm.startsWith(a)));
+      if (found && norm === found.key) return found.label;
+      return sectionName.replace(/_/g, " ");
+    }
 
     async function fetchMetadata(folderPath) {
       try {
@@ -218,16 +672,13 @@
         const response = await fetch(url);
         if (!response.ok) return null;
         const data = await response.json();
-        
-        // Décodage UTF-8 correct
+
         const binaryString = atob(data.content);
         const bytes = new Uint8Array(binaryString.length);
         for (let i = 0; i < binaryString.length; i++) {
           bytes[i] = binaryString.charCodeAt(i);
         }
-        const decoder = new TextDecoder('utf-8');
-        const content = decoder.decode(bytes);
-        
+        const content = new TextDecoder('utf-8').decode(bytes);
         return JSON.parse(content);
       } catch (err) {
         console.error(`Erreur metadata pour ${folderPath}:`, err);
@@ -240,168 +691,208 @@
         const url = `https://api.github.com/repos/${REPO}/contents/`;
         const response = await fetch(url);
         const folders = await response.json();
-        
+
         if (!Array.isArray(folders)) {
-          throw new Error("Format de réponse invalide");
+          throw new Error("Impossible de lire le contenu du dépôt GitHub.");
         }
 
-        const coursesData = {};
+        const validFolders = folders.filter(f => f.type === "dir" && f.name.includes("."));
 
-        for (const folder of folders) {
-          if (folder.type === "dir" && folder.name.includes(".")) {
-            const [section, matiere] = folder.name.split(".");
-            
+        const results = await Promise.all(
+          validFolders.map(async (folder) => {
+            const [rawSection, ...rest] = folder.name.split(".");
+            const matiere = rest.join(".");
             const metadata = await fetchMetadata(folder.name);
-            
-            if (!metadata) continue;
+            if (!metadata) return null;
 
-            if (!coursesData[section]) {
-              coursesData[section] = [];
-            }
-
-            coursesData[section].push({
-              section: section,
+            return {
+              section: rawSection,
               matiere: matiere,
               nom: metadata.nom || matiere.replace(/_/g, " "),
               semestre: metadata.semestre || "",
               resume: metadata.resume || "",
               url: folder.html_url,
               fichiers: metadata.fichiers || []
-            });
-          }
-        }
+            };
+          })
+        );
 
-        allData = coursesData;
-        displayCourses(coursesData);
-        
+        const grouped = {};
+        results.filter(Boolean).forEach(course => {
+          if (!grouped[course.section]) {
+            grouped[course.section] = [];
+          }
+          grouped[course.section].push(course);
+        });
+
+        allCoursesBySection = grouped;
+        buildCycleTabs(grouped);
+        renderCourses();
+
       } catch (err) {
-        document.getElementById("content").innerHTML = 
-          `<div class="error">Erreur lors du chargement des cours : ${err.message}</div>`;
+        document.getElementById("content").innerHTML =
+          `<div class="state-box error">Erreur lors du chargement des cours : ${err.message}</div>`;
       }
     }
 
-    function displayCourses(coursesData) {
-      const container = document.getElementById("content");
-      
-      if (Object.keys(coursesData).length === 0) {
-        container.innerHTML = '<div class="no-results">Aucun cours trouvé.</div>';
-        return;
-      }
+    function getSortedSections(dataObj) {
+      return Object.keys(dataObj).sort((a, b) => {
+        const rankA = getCycleRank(a);
+        const rankB = getCycleRank(b);
+        if (rankA !== rankB) return rankA - rankB;
+        return a.localeCompare(b, 'fr');
+      });
+    }
 
+    function buildCycleTabs(dataObj) {
+      const tabsContainer = document.getElementById("cycleTabs");
+      const sections = getSortedSections(dataObj);
+      const totalCourses = Object.values(dataObj).reduce((acc, list) => acc + list.length, 0);
+
+      tabsContainer.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "cycle-tab active";
+      allBtn.dataset.cycle = "all";
+      allBtn.innerHTML = `Tout le parcours <span class="cycle-count">${totalCourses}</span>`;
+      allBtn.addEventListener("click", () => selectCycle("all"));
+      tabsContainer.appendChild(allBtn);
+
+      sections.forEach(sec => {
+        const btn = document.createElement("button");
+        btn.className = "cycle-tab";
+        btn.dataset.cycle = sec;
+        btn.innerHTML = `${formatSectionLabel(sec)} <span class="cycle-count">${dataObj[sec].length}</span>`;
+        btn.addEventListener("click", () => selectCycle(sec));
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function selectCycle(cycleKey) {
+      activeCycle = cycleKey;
+      document.querySelectorAll(".cycle-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cycle === cycleKey);
+      });
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const container = document.getElementById("content");
+      const term = normalizeText(document.getElementById("search-input").value);
+      const sections = getSortedSections(allCoursesBySection).filter(sec =>
+        activeCycle === "all" || sec === activeCycle
+      );
+
+      container.className = "";
       container.innerHTML = "";
 
-      const sections = Object.keys(coursesData).sort();
+      let renderedSections = 0;
 
-      sections.forEach(sectionName => {
-        const section = document.createElement("div");
-        section.className = "section";
-        section.dataset.section = sectionName.toLowerCase();
+      sections.forEach((sectionName, idx) => {
+        const courses = allCoursesBySection[sectionName].filter(course => {
+          if (!term) return true;
+          const haystack = normalizeText(`${sectionName} ${course.nom} ${course.semestre} ${course.resume}`);
+          return haystack.includes(term);
+        });
 
-        const title = document.createElement("h2");
-        title.className = "section-title";
-        title.textContent = sectionName.replace(/_/g, " ");
-        section.appendChild(title);
+        if (courses.length === 0) return;
+        renderedSections++;
 
-        coursesData[sectionName].forEach(course => {
-          const matiereDiv = document.createElement("div");
-          matiereDiv.className = "matiere";
-          matiereDiv.dataset.keywords = `${sectionName} ${course.nom} ${course.resume}`.toLowerCase();
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "course-section";
 
-          const header = document.createElement("div");
-          header.className = "matiere-header";
+        const indexNum = String(idx + 1).padStart(2, "0");
+        const head = document.createElement("div");
+        head.className = "section-head";
+        head.innerHTML = `
+          <span class="section-num">${indexNum}</span>
+          <h2 class="section-title">${formatSectionLabel(sectionName)}</h2>
+          <span class="section-sub">${courses.length} matière${courses.length > 1 ? 's' : ''}</span>
+        `;
+        sectionEl.appendChild(head);
+
+        const listEl = document.createElement("div");
+        listEl.className = "matieres-list";
+
+        courses.forEach(course => {
+          const item = document.createElement("article");
+          item.className = "matiere-item";
+
+          const mainCol = document.createElement("div");
+          mainCol.className = "matiere-main";
+
+          const top = document.createElement("div");
+          top.className = "matiere-top";
 
           const nomLink = document.createElement("a");
           nomLink.href = course.url;
           nomLink.target = "_blank";
+          nomLink.rel = "noopener";
           nomLink.className = "matiere-nom";
           nomLink.textContent = course.nom;
+          top.appendChild(nomLink);
 
-          const semestre = document.createElement("span");
-          semestre.className = "matiere-semestre";
-          semestre.textContent = course.semestre;
+          if (course.semestre) {
+            const sem = document.createElement("span");
+            sem.className = "matiere-semestre";
+            sem.textContent = course.semestre;
+            top.appendChild(sem);
+          }
 
-          header.appendChild(nomLink);
-          header.appendChild(semestre);
+          mainCol.appendChild(top);
 
-          const resume = document.createElement("div");
-          resume.className = "matiere-resume";
-          resume.textContent = course.resume;
+          if (course.resume) {
+            const resume = document.createElement("p");
+            resume.className = "matiere-resume";
+            resume.textContent = course.resume;
+            mainCol.appendChild(resume);
+          }
 
-          matiereDiv.appendChild(header);
-          matiereDiv.appendChild(resume);
-          
-          // Afficher les fichiers
+          item.appendChild(mainCol);
+
           if (course.fichiers && course.fichiers.length > 0) {
-            const fichiersContainer = document.createElement("div");
-            fichiersContainer.className = "fichiers-container";
-            
+            const filesCol = document.createElement("div");
+            filesCol.className = "fichiers-container";
+
             course.fichiers.forEach(fichier => {
               const extension = fichier.fichier.split('.').pop().toLowerCase();
               let fileUrl;
-              
+
               if (extension === 'html') {
-                // Pour HTML : utiliser htmlpreview pour afficher le rendu
                 const rawUrl = `https://raw.githubusercontent.com/${REPO}/main/${course.section}.${course.matiere}/${fichier.fichier}`;
                 fileUrl = `https://htmlpreview.github.io/?${rawUrl}`;
               } else {
-                // Pour PDF et autres : lien GitHub normal
                 fileUrl = `https://github.com/${REPO}/blob/main/${course.section}.${course.matiere}/${fichier.fichier}`;
               }
-              
+
               const badge = document.createElement("a");
               badge.href = fileUrl;
               badge.target = "_blank";
+              badge.rel = "noopener";
               badge.className = `fichier-badge ${extension}`;
-              
-              const nomSpan = document.createElement("span");
-              nomSpan.textContent = fichier.nom;
-              
-              const typeSpan = document.createElement("span");
-              typeSpan.className = "fichier-type";
-              typeSpan.textContent = extension.toUpperCase();
-              
-              badge.appendChild(nomSpan);
-              badge.appendChild(typeSpan);
-              fichiersContainer.appendChild(badge);
+              badge.innerHTML = `
+                <span>${fichier.nom}</span>
+                <span class="fichier-type">${extension.toUpperCase()}</span>
+              `;
+              filesCol.appendChild(badge);
             });
-            
-            matiereDiv.appendChild(fichiersContainer);
+
+            item.appendChild(filesCol);
           }
-          
-          section.appendChild(matiereDiv);
+
+          listEl.appendChild(item);
         });
 
-        container.appendChild(section);
+        sectionEl.appendChild(listEl);
+        container.appendChild(sectionEl);
       });
-    }
 
-    function filterCourses(searchTerm) {
-      const term = searchTerm.toLowerCase().trim();
-      
-      if (term === "") {
-        displayCourses(allData);
-        return;
+      if (renderedSections === 0) {
+        container.innerHTML = `<div class="state-box">Aucun cours ne correspond à cette recherche.</div>`;
       }
-
-      const filtered = {};
-
-      Object.keys(allData).forEach(section => {
-        const matchingCourses = allData[section].filter(course => {
-          const searchText = `${section} ${course.nom} ${course.resume}`.toLowerCase();
-          return searchText.includes(term);
-        });
-
-        if (matchingCourses.length > 0) {
-          filtered[section] = matchingCourses;
-        }
-      });
-
-      displayCourses(filtered);
     }
 
-    document.getElementById("search-input").addEventListener("input", (e) => {
-      filterCourses(e.target.value);
-    });
+    document.getElementById("search-input").addEventListener("input", renderCourses);
 
     loadCourses();
   </script>
